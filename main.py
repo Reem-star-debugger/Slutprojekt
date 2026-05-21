@@ -93,6 +93,25 @@ while True:
     # Visa poäng och liv
     score_text = font.render(f"Score: {score}", True, WHITE)
     screen.blit(score_text, (10, 10))
+ lives_text = font.render(f"Lives: {lives}", True, WHITE)
+    screen.blit(lives_text, (10, 50))
+   
+    if game_over:
+        game_over_text = font.render(f"GAME OVER! Score: {score} - Press R to restart", True, RED)
+        screen.blit(game_over_text, (WIDTH//2 - 200, HEIGHT//2))
+       
+        keys = pygame.key.get_pressed()
+        if keys[pygame.K_r]:
+            # Återställ spelet
+            game_over = False
+            score = 0
+            lives = 3
+            falling_speed = 3
+            falling_y = 0
+            player_x = 400
+   
+    pygame.display.flip()
+    clock.tick(60)
 
 
 
